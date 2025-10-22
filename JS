@@ -1,0 +1,144 @@
+// Theme toggle functionality
+const themeToggle = document.querySelector('.theme-toggle');
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');
+    const isDark = document.body.classList.contains('dark-theme');
+    themeToggle.textContent = isDark ? '☀️' : '🌙';
+    
+    // Save theme preference
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// Load saved theme
+document.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-theme');
+        themeToggle.textContent = '☀️';
+    }
+});
+
+// Scroll animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Observe all sections
+document.querySelectorAll('.section').forEach(section => {
+    observer.observe(section);
+});
+
+// Scroll progress indicator
+window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.querySelector('.scroll-progress').style.width = scrolled + '%';
+});
+
+// Modal functions
+function openModal(modalType) {
+    const modal = document.getElementById(`${modalType}-modal`);
+    if (modal) {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+}
+
+function closeModal(modalType) {
+    const modal = document.getElementById(`${modalType}-modal`);
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+}
+
+// Close modal when clicking outside
+window.addEventListener('click', (event) => {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+            modal.style.display = 'none';
+        });
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// AI Demo Functions
+function analyzeSentiment() {
+    const input = document.getElementById('sentiment-input').value.toLowerCase().trim();
+    const output = document.getElementById('sentiment-output');
+    
+    if (!input) {
+        output.innerHTML = '<span style="color: var(--error);">Пожалуйста, введите текст для анализа</span>';
+        return;
+    }
+
+    // Enhanced sentiment analysis with more words
+    const positiveWords = [
+        'хорош', 'прекрасн', 'отличн', 'люблю', 'нравится', 'восхитительн', 
+        'замечательн', 'великолепн', 'супер', 'класс', 'рад', 'счастлив',
+        'удовольствие', 'прелестн', 'шикарн', 'блестящ', 'идеальн'
+    ];
+    
+    const negativeWords = [
+        'плох', 'ужасн', 'отвратительн', 'ненавижу', 'грустн', 'скучн',
+        'отврат', 'мерзк', 'кошмарн', 'упад', 'разочарован', 'печальн',
+        'тоск', 'неприятн', 'противн', 'злой', 'сердит'
+    ];
+
+    let positiveCount = 0;
+    let negativeCount = 0;
+
+    positiveWords.forEach(word => {
+        if (input.includes(word)) positiveCount++;
+    });
+
+    negativeWords.forEach(word => {
+        if (input.includes(word)) negativeCount++;
+    });
+
+    // Additional checks for emoticons and punctuation
+    const positiveEmoticons = (input.match(/[😊😄😍🤗👍🎉]/g) || []).length;
+    const negativeEmoticons = (input.match(/[😞😢😠👎💔]/g) || []).length;
+
+    positiveCount += positiveEmoticons;
+    negativeCount += negativeEmoticons;
+
+    // Check for exclamation marks and question marks as context
+    const excitement = (input.match(/!/g) || []).length;
+    const questions = (input.match(/\?/g) || []).length;
+
+    let result = '';
+    let confidence = Math.abs(positiveCount - negativeCount);
+    
+    if (positiveCount > negativeCount) {
+        result = `🎉 Тональность: <strong style="color: var(--success);">Позитивная</strong>`;
+        if (confidence >= 3) result += '<br><small>✅ Очень уверенный результат</small>';
+    } else if (negativeCount > positiveCount) {
+        result = `😞 Тональность: <strong style="color: var(--error);">Негативная</strong>`;
+        if (confidence >= 3) result += '<br><small>❌ Ясно выраженная негативная оценка</small>';
+    } else {
+        result = `😐 Тональность: <strong>Нейтральная</strong>`;
+        result += '<br><small>⚖️ Сбалансированные положительные и отрицательные слова</small>';
+    }
+
+    // Add some fun analysis details
+    result += `<br><small>📊 Найдено положи

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ Просто - Искусственный Интеллект для школьников</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress"></div>
+    
+    <header>
+        <nav class="nav-container">
+            <div class="logo">ИИ Просто</div>
+            <ul class="nav-menu">
+                <li><a href="#what-is-ai">Что такое ИИ?</a></li>
+                <li><a href="#why-learn">Зачем изучать?</a></li>
+                <li><a href="#basics">Основы</a></li>
+                <li><a href="#applications">Применение</a></li>
+                <li><a href="#quantum">Квантовый ИИ</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <button class="theme-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Что такое ИИ? -->
+        <section id="what-is-ai" class="section">
+            <h2 class="section-title">Что такое ИИ?</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Простыми словами: <span class="highlight">Искусственный интеллект</span> (ИИ) — это область компьютерных наук, которая создает машины и программы, способные выполнять задачи, требующие человеческого интеллекта.</p>
+                    
+                    <p><span class="highlight">Что это за задачи?</span></p>
+                    <ul class="task-list">
+                        <li><span class="highlight">Обучение (Learning)</span>: Способность узнавать новую информацию и улучшать свои навыки на основе данных</li>
+                        <li><span class="highlight">Понимание языка (Natural Language Processing)</span>: Распознавать речь, понимать смысл текста</li>
+                        <li><span class="highlight">Распознавание образов (Pattern Recognition)</span>: Находить общие черты в данных</li>
+                        <li><span class="highlight">Принятие решений (Decision Making)</span>: Делать выбор в определенной ситуации</li>
+                    </ul>
+                    
+                    <p><span class="highlight">Ключевая идея</span>: ИИ — это не просто программа, которая выполняет команды. Это система, которая может адаптироваться и решать задачи в условиях неопределенности.</p>
+
+                    <!-- Interactive Transformer Scheme -->
+                    <div class="transformer-scheme">
+                        <div class="scheme-block">Входные данные</div>
+                        <div class="scheme-block">Кодирование</div>
+                        <div class="scheme-block">Позиционное кодирование</div>
+                        <div class="scheme-block attention" onclick="openModal('attention')">Self-Attention</div>
+                        <div class="scheme-block">Прямая связь</div>
+                        <div class="scheme-block">Выходные данные</div>
+                    </div>
+                </div>
+                <div class="image-placeholder floating">
+                    [Картинка 1]: Дерево ИИ с ветвями: Машинное обучение, Нейронные сети, NLP
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Зачем изучать ИИ? -->
+        <section id="why-learn" class="section">
+            <h2 class="section-title">Зачем изучать ИИ?</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Изучение ИИ — это не просто модно, это инвестиция в ваше будущее.</p>
+                    <ul class="task-list">
+                        <li><span class="highlight">Это ключевая технология будущего</span>. ИИ меняет все сферы: от медицины и транспорта до искусства и финансов.</li>
+                        <li><span class="highlight">Развитие логического и алгоритмического мышления</span>. Создавая алгоритмы ИИ, вы учитесь структурировать мысли.</li>
+                        <li><span class="highlight">Понимание мира вокруг</span>. Вы перестанете быть просто пользователем технологий.</li>
+                        <li><span class="highlight">Решение глобальных проблем</span>. ИИ помогает искать лекарства от болезней, бороться с изменением климата.</li>
+                    </ul>
+
+                    <!-- Sentiment Analysis Demo -->
+                    <div class="demo-container">
+                        <h3>Анализ тональности текста</h3>
+                        <div class="input-group">
+                            <input type="text" id="sentiment-input" placeholder="Введите текст для анализа...">
+                            <button class="btn" onclick="analyzeSentiment()">Анализировать</button>
+                        </div>
+                        <div class="output-area" id="sentiment-output">
+                            Результат анализа появится здесь
+                        </div>
+                    </div>
+                </div>
+                <div class="image-placeholder">
+                    [Картинка 3]: Профессии будущего в сфере ИИ
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Основы и Теория ИИ -->
+        <section id="basics" class="section">
+            <h2 class="section-title">Основы и Теория ИИ</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Чтобы понять магию ИИ, нужно заглянуть "под капот". Вот основные киты, на которых он стоит:</p>
+                    
+                    <p><span class="highlight">Машинное Обучение (Machine Learning, ML)</span>: Это "мозг" современного ИИ. Вместо того чтобы писать программу с жесткими правилами, мы даем компьютеру множество данных и алгоритм, который сам находит закономерности.</p>
+                    
+                    <p><span class="highlight">Нейронные Сети (Neural Networks)</span>: Это алгоритм, вдохновленный строением человеческого мозга. Он состоит из "нейронов", соединенных в слои.</p>
+                    
+                    <p><span class="highlight">Данные — это "топливо" для ИИ</span>. Качество и количество данных напрямую влияют на то, насколько умной станет модель.</p>
+
+                    <!-- Quiz -->
+                    <div class="quiz-container">
+                        <h3>Тест: Основы ИИ</h3>
+                        <div class="quiz-question">
+                            <p>1. Что такое машинное обучение?</p>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(this, 'correct')">Алгоритмы, которые учатся на данных</div>
+                                <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">Программы с жесткими правилами</div>
+                                <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">Роботы-пылесосы</div>
+                            </div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Что такое нейронные сети?</p>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">Социальные сети для ученых</div>
+                                <div class="quiz-option" onclick="checkAnswer(this, 'correct')">Алгоритмы, вдохновленные мозгом</div>
+                                <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">Интернет-провайдеры</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-placeholder">
+                    [Картинка 4]: Схема нейронной сети
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Применение ИИ -->
+        <section id="applications" class="section">
+            <h2 class="section-title">Применение ИИ</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>ИИ уже не в будущем, он здесь и сейчас. Вот лишь несколько примеров:</p>
+                    <ul class="task-list">
+                        <li><span class="highlight">Медицина</span>: Анализ рентгеновских снимков и МРТ</li>
+                        <li><span class="highlight">Транспорт</span>: Беспилотные автомобили</li>
+                        <li><span class="highlight">Бизнес</span>: Чат-боты для поддержки клиентов</li>
+                        <li><span class="highlight">Безопасность</span>: Системы распознавания лиц</li>
+                        <li><span class="highlight">Искусство</span>: Генерация изображений и музыки</li>
+                    </ul>
+
+                    <!-- Image Generation Demo -->
+                    <div class="demo-container">
+                        <h3>Генерация изображений ИИ</h3>
+                        <div class="input-group">
+                            <input type="text" id="image-prompt" placeholder="Опишите изображение...">
+                            <button class="btn" onclick="generateImage()">Сгенерировать</button>
+                        </div>
+                        <div class="output-area" id="image-output">
+                            Здесь появится сгенерированное изображение
+                        </div>
+                    </div>
+                </div>
+                <div class="image-placeholder">
+                    [Картинка 6]: ИИ в действии - коллаж применений
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Квантовый ИИ -->
+        <section id="quantum" class="section">
+            <h2 class="section-title">Квантовый ИИ</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Это передний край науки, где встречаются две фантастические технологии: <span class="highlight">Искусственный Интеллект</span> и <span class="highlight">Квантовые Компьютеры</span>.</p>
+                    
+                    <p><span class="highlight">Что такое квантовый компьютер?</span> В отличие от обычных компьютеров (которые работают с битами: 0 или 1), квантовые компьютеры используют <span class="highlight">кубиты</span>. Кубит может быть и 0, и 1 одновременно (это называется "суперпозиция").</p>
+                    
+                    <p><span class="highlight">Зачем ИИ квантовый компьютер?</span></p>
+                    <ul class="task-list">
+                        <li><span class="highlight">Скорость</span>: Ускорение обучения нейронных сетей</li>
+                        <li><span class="highlight">Решение нерешаемых задач</span>: Моделирование сложных систем</li>
+                    </ul>
+                    
+                    <p><span class="highlight">Важно понимать</span>: Квантовый ИИ — это пока в основном научные исследования, а не массовая технология. Но за ним — будущее!</p>
+                </div>
+                <div class="image-placeholder">
+                    [Картинка 7]: Сравнение бита и кубита
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Контакты -->
+        <section id="contacts" class="section">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-info">
+                <h3>София</h3>
+                <p>Автор проекта "ИИ Просто"</p>
+                <p>Email: <a href="mailto:narzsiic@gmail.com" class="email-link">narzsiic@gmail.com</a></p>
+                <p class="inspiration-text">Изучай ИИ сегодня - создавай будущее завтра! 🚀</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Self-Attention -->
+    <div id="attention-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('attention')">×</button>
+            <h3>Self-Attention механизм</h3>
+            <p>Self-Attention — это ключевой компонент архитектуры Transformer, который позволяет модели анализировать взаимосвязи между всеми словами в предложении одновременно.</p>
+            <p><strong>Как работает:</strong></p>
+            <ul>
+                <li>Каждое слово получает три вектора: Query, Key, Value</li>
+                <li>Модель вычисляет внимание между всеми парами слов</li>
+                <li>Слова, которые важны для понимания контекста, получают больший вес</li>
+            </ul>
+            <p>Это позволяет ИИ понимать контекст и связи в тексте так, как это делает человек!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
